@@ -862,14 +862,14 @@ renderAll();
 fetch('config.json').then(r=>r.json()).then(j=>{ if(j) CONFIG=Object.assign(CONFIG,j); renderAll(); }).catch(()=>{});
 loadPosts();
 
-/* 本地化加载：依次探测 posts/1.json ~ posts/124.json（不依赖任何外部 API，国内托管也能用） */
+/* 本地化加载：依次探测 posts/1.json ~ posts/129.json（不依赖任何外部 API，国内托管也能用） */
 async function loadPosts(){
   const CACHE_KEY='nanxi_posts_cache', CACHE_TTL=10*60*1000;
   try{
     const c=JSON.parse(localStorage.getItem(CACHE_KEY)||'null');
     if(c && Date.now()-c.t<CACHE_TTL){ POSTS=c.d; renderAll(); return; }
   }catch(e){}
-  const MAX=124;
+  const MAX=129;
   try{
     const tasks=[];
     for(let i=1;i<=MAX;i++){
